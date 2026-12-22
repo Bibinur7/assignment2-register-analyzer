@@ -17,6 +17,10 @@ section .bss
     third_element   resq 1
     fifth_element   resq 1
 
+    zf_result       resq 1
+    cf_sf_result    resw 1
+    of_result       resb 1
+
 section .text
 global main
 
@@ -77,6 +81,22 @@ displacement_indexed:
     mov rcx, 2
     mov rax, [rbx + rcx*8 + 16]
     mov [fifth_element], rax
+
+zero_flag:
+    mov rax, 25
+    sub rax, 25
+    mov [zf_result], rax
+
+carry_sign_flags:
+    mov ax, 3
+    sub ax, 5
+    mov [cf_sf_result], ax
+
+overflow_flag:
+    mov eax, 0
+    mov al, 127
+    add al, 1
+    mov [of_result], al
 
 finish:
     pop rbx
