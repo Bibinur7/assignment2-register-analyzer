@@ -7,7 +7,15 @@ section .data
     byte_data       db 0x3A
     word_data       dw 0x1234
 
+    numbers         dq 10, 20, 30, 40, 50
+
 section .bss
+    direct_result   resq 1
+    indirect_result resq 1
+    indexed_result  resq 1
+    second_element  resq 1
+    third_element   resq 1
+    fifth_element   resq 1
 
 section .text
 global main
@@ -38,6 +46,37 @@ other_registers:
     mov cx, 0xCCCC
     mov rdx, 0x1122334455667788
     mov edx, 0xDDDDDDDD
+
+register_immediate:
+    mov rax, rbx
+    mov rcx, 100
+    mov rdx, 0x1234
+
+direct_addressing:
+    mov rax, [numbers]
+    mov [direct_result], rax
+
+register_indirect:
+    lea rbx, [numbers]
+    mov rax, [rbx]
+    mov [indirect_result], rax
+
+based_indexed:
+    mov rcx, 2
+    mov rax, [rbx + rcx*8]
+    mov [indexed_result], rax
+
+displacement_indexed:
+    mov rax, [rbx + 8]
+    mov [second_element], rax
+
+    mov rcx, 1
+    mov rax, [rbx + rcx*8 + 8]
+    mov [third_element], rax
+
+    mov rcx, 2
+    mov rax, [rbx + rcx*8 + 16]
+    mov [fifth_element], rax
 
 finish:
     pop rbx
