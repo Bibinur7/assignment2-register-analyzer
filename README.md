@@ -177,7 +177,11 @@ In 64-bit mode memory is "flat", so segment registers are almost not used any mo
 
 ### Observing RIP, RSP and RFLAGS
 
-In the three screenshots above (`01_rax_before.png` to `03_rax_after_eax.png`), we can directly observe `rip`, `rsp`, `rbp`, `eflags`, and the segment registers in the SASM Registers table.
+In the three screenshots above (`01_rax_before.png` to `03_rax_after_eax.png`), we can directly observe `rip`, `rsp`, `rbp`, `eflags`, and the segment registers in the SASM Registers table:
+
+- In `01_rax_before.png`, `rbp = 0x60fe68` and `rsp = 0x60fe60` (an 8-byte difference after `push rbx`), while `rip = 0x401515`.
+- In `02_rax_after_al_ax.png`, `rip` moves to `0x40151b` (+6 bytes: 2 bytes for `mov al, 0x55` and 4 bytes for `mov ax, 0x1122`).
+- In `03_rax_after_eax.png`, `rip` moves to `0x401520` (+5 bytes for `mov eax, 0xAABBCCDD`).
 
 **How RIP changes:** RIP always points to the next instruction. When the CPU executes one instruction, RIP grows by the **length of that instruction in bytes**. x86 instructions have different lengths, so the step is not always the same. For example:
 
